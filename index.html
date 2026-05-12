@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexBook - Social Media App</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:system-ui,sans-serif;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:30px 16px;gap:20px;flex-wrap:wrap}
+.phone{width:260px;background:#18191a;border-radius:38px;padding:10px;border:6px solid #3a3b3c;flex-shrink:0}
+.notch{width:70px;height:16px;background:#18191a;border-radius:0 0 12px 12px;margin:0 auto 8px;border:2px solid #3a3b3c;border-top:none}
+.screen{background:#18191a;border-radius:28px;overflow:hidden}
+.screen-label{text-align:center;font-size:11px;font-weight:600;color:#888;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+
+/* topbar */
+.topbar{background:#242526;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #3a3b3c}
+.logo{font-size:16px;font-weight:700;color:#1877f2;letter-spacing:-0.5px}
+.topbar-icons{display:flex;gap:8px}
+.icon-btn{width:30px;height:30px;background:#3a3b3c;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e4e6eb;font-size:14px;cursor:pointer;position:relative}
+.badge{position:absolute;top:-2px;right:-2px;width:13px;height:13px;background:#e41e3f;border-radius:50%;border:2px solid #242526;font-size:8px;color:#fff;display:flex;align-items:center;justify-content:center}
+
+/* stories */
+.stories-row{display:flex;gap:6px;padding:10px 10px 6px;overflow-x:auto}
+.stories-row::-webkit-scrollbar{display:none}
+.story{flex-shrink:0;width:52px;text-align:center;cursor:pointer}
+.story-ring{width:48px;height:48px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);margin:0 auto 4px}
+.story-inner{width:100%;height:100%;border-radius:50%;background:#3a3b3c;border:2px solid #18191a;display:flex;align-items:center;justify-content:center;font-size:16px}
+.story-add{width:48px;height:48px;border-radius:50%;background:#3a3b3c;border:2px solid #4e4f50;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:#1877f2;font-size:20px;cursor:pointer}
+.story-name{font-size:9px;color:#b0b3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* compose */
+.compose{background:#242526;margin:0 10px 8px;border-radius:10px;padding:8px 10px;border:0.5px solid #3a3b3c}
+.compose-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.compose-input{flex:1;background:#3a3b3c;border-radius:20px;padding:6px 10px;font-size:11px;color:#b0b3b8;cursor:text}
+.compose-actions{display:flex;gap:4px}
+.ca{flex:1;padding:5px 2px;border-radius:6px;background:transparent;border:none;font-size:9px;color:#b0b3b8;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.ca:hover{background:#3a3b3c}
+
+/* post */
+.post{background:#242526;margin-bottom:8px;border-top:0.5px solid #3a3b3c;border-bottom:0.5px solid #3a3b3c}
+.post-header{padding:8px 10px;display:flex;align-items:center;gap:8px}
+.post-meta{flex:1}
+.post-name{font-size:12px;font-weight:600;color:#e4e6eb}
+.post-time{font-size:10px;color:#b0b3b8;display:flex;align-items:center;gap:3px}
+.post-more{color:#b0b3b8;font-size:18px;cursor:pointer;line-height:1}
+.post-text{padding:0 10px 8px;font-size:11px;color:#e4e6eb;line-height:1.5}
+.post-img{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.post-stats{padding:5px 10px;display:flex;justify-content:space-between;font-size:10px;color:#b0b3b8;border-bottom:0.5px solid #3a3b3c}
+.reactions{display:flex;align-items:center;gap:2px}
+.r-icon{width:14px;height:14px;border-radius:50%;border:1.5px solid #242526;font-size:8px;display:flex;align-items:center;justify-content:center}
+.post-actions{display:flex;padding:2px 6px}
+.pa{flex:1;padding:6px 2px;border:none;background:transparent;color:#b0b3b8;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;border-radius:6px}
+.pa:hover{background:#3a3b3c}
+.pa.liked{color:#1877f2}
+
+/* nav */
+.nav-bar{background:#242526;display:flex;border-top:0.5px solid #3a3b3c}
+.nav-btn{flex:1;padding:8px 4px;display:flex;flex-direction:column;align-items:center;border:none;background:transparent;color:#b0b3b8;font-size:18px;cursor:pointer;position:relative}
+.nav-btn:hover{color:#e4e6eb}
+.nav-btn.active{color:#1877f2}
+.nav-btn.active::after{content:'';position:absolute;bottom:0;left:25%;right:25%;height:2px;background:#1877f2;border-radius:2px 2px 0 0}
+.nav-dot{width:6px;height:6px;background:#e41e3f;border-radius:50%;position:absolute;top:6px;right:8px;border:1.5px solid #242526}
+
+/* profile */
+.cover{height:70px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.profile-av-wrap{position:relative}
+.profile-av{width:56px;height:56px;border-radius:50%;background:#3a3b3c;border:3px solid #18191a;position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font-size:22px;display:flex;align-items:center;justify-content:center}
+.profile-info{padding:36px 10px 10px;text-align:center}
+.profile-name{font-size:15px;font-weight:700;color:#e4e6eb}
+.profile-bio{font-size:10px;color:#b0b3b8;margin:2px 0 8px}
+.profile-stats{display:flex;justify-content:center;gap:16px;margin-bottom:10px}
+.pstat{text-align:center}
+.pstat-n{font-size:13px;font-weight:700;color:#e4e6eb}
+.pstat-l{font-size:9px;color:#b0b3b8}
+.profile-btns{display:flex;gap:6px;margin-bottom:10px}
+.pb{flex:1;padding:6px;border-radius:6px;font-size:11px;font-weight:600;border:none;cursor:pointer;text-align:center}
+.pb-blue{background:#1877f2;color:#fff}
+.pb-gray{background:#3a3b3c;color:#e4e6eb}
+.photos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 10px 8px}
+.photo-cell{height:62px;background:#3a3b3c;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+.photo-cell:hover{opacity:0.85}
+.about-row{font-size:10px;color:#b0b3b8;display:flex;align-items:center;gap:5px;padding:2px 0}
+
+/* messages */
+.search-bar{padding:8px 10px;background:#242526;border-bottom:0.5px solid #3a3b3c}
+.search-box{width:100%;background:#3a3b3c;border-radius:20px;padding:7px 12px 7px 30px;font-size:11px;color:#b0b3b8;position:relative;display:flex;align-items:center;gap:6px}
+.active-row{display:flex;gap:10px;padding:8px 10px;overflow-x:auto}
+.active-row::-webkit-scrollbar{display:none}
+.active-user{text-align:center;flex-shrink:0}
+.online-dot{width:10px;height:10px;background:#31a24c;border-radius:50%;position:absolute;bottom:0;right:0;border:2px solid #242526}
+.msg-list{padding:4px 0}
+.msg-item{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer}
+.msg-item:hover{background:#3a3b3c}
+.msg-av-wrap{position:relative;flex-shrink:0}
+.msg-content{flex:1;min-width:0}
+.msg-name{font-size:12px;font-weight:600;color:#e4e6eb}
+.msg-preview{font-size:10px;color:#b0b3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-time{font-size:9px;color:#b0b3b8;white-space:nowrap}
+.msg-unread{width:16px;height:16px;background:#1877f2;border-radius:50%;font-size:9px;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* notifications */
+.section-label{padding:6px 10px 3px;font-size:11px;font-weight:700;color:#e4e6eb}
+.notif-item{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;cursor:pointer}
+.notif-item:hover{background:#2d2e2f}
+.notif-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;position:absolute;bottom:-2px;right:-2px;border:2px solid #18191a}
+.notif-av-wrap{position:relative;flex-shrink:0}
+.notif-text{flex:1;font-size:10px;color:#e4e6eb;line-height:1.4}
+.notif-text b{font-weight:700}
+.notif-time-new{font-size:9px;color:#1877f2;margin-top:2px}
+.notif-time-old{font-size:9px;color:#b0b3b8;margin-top:2px}
+.unread-dot{width:10px;height:10px;background:#1877f2;border-radius:50%;flex-shrink:0;margin-top:4px}
+.friend-actions{display:flex;gap:4px;margin-top:5px}
+.btn-accept{background:#1877f2;color:#fff;padding:4px 10px;border-radius:5px;font-size:10px;font-weight:700;border:none;cursor:pointer}
+.btn-decline{background:#3a3b3c;color:#e4e6eb;padding:4px 10px;border-radius:5px;font-size:10px;font-weight:700;border:none;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ══ SCREEN 1: HOME FEED ══ -->
+<div>
+  <div class="screen-label">Home Feed</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="topbar">
+        <span class="logo">NexBook</span>
+        <div class="topbar-icons">
+          <div class="icon-btn"><i class="ti ti-search"></i></div>
+          <div class="icon-btn"><i class="ti ti-message-circle"></i><span class="badge">3</span></div>
+          <div class="icon-btn"><i class="ti ti-bell"></i><span class="badge">9</span></div>
+        </div>
+      </div>
+
+      <div class="stories-row">
+        <div class="story">
+          <div class="story-add"><i class="ti ti-plus"></i></div>
+          <div class="story-name">Aapki Story</div>
+        </div>
+        <div class="story">
+          <div class="story-ring"><div class="story-inner">👨</div></div>
+          <div class="story-name">Ali Khan</div>
+        </div>
+        <div class="story">
+          <div class="story-ring"><div class="story-inner">👩</div></div>
+          <div class="story-name">Sara Ahmed</div>
+        </div>
+        <div class="story">
+          <div class="story-ring"><div class="story-inner">🧑</div></div>
+          <div class="story-name">Usman</div>
+        </div>
+        <div class="story">
+          <div class="story-ring"><div class="story-inner">👧</div></div>
+          <div class="story-name">Fatima</div>
+        </div>
+      </div>
+
+      <div class="compose">
+        <div class="compose-top">
+          <div class="av" style="width:28px;height:28px;background:#1877f2;color:#fff;font-size:11px">AK</div>
+          <div class="compose-input">Kya soch rahe hain aap?</div>
+        </div>
+        <div class="compose-actions">
+          <div class="ca"><i class="ti ti-video" style="color:#f02849;font-size:14px"></i><span>Live</span></div>
+          <div class="ca"><i class="ti ti-photo" style="color:#45bd62;font-size:14px"></i><span>Photo</span></div>
+          <div class="ca"><i class="ti ti-mood-happy" style="color:#f7b928;font-size:14px"></i><span>Feeling</span></div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="post-header">
+          <div class="av" style="width:32px;height:32px;background:#e4007c;color:#fff;font-size:12px">SA</div>
+          <div class="post-meta">
+            <div class="post-name">Sara Ahmed</div>
+            <div class="post-time"><i class="ti ti-world" style="font-size:10px"></i> 2 ghante pehle</div>
+          </div>
+          <div class="post-more">···</div>
+        </div>
+        <div class="post-text">Lahore mein mausam bohot khubsoorat hai aaj! 🌤️ Dosto ke saath waqt bitana chahiye tha. Kaash aap sab yahan hote! 😊</div>
+        <div class="post-img" style="background:#1a3a5c">🏙️</div>
+        <div class="post-stats">
+          <div class="reactions">
+            <div class="r-icon" style="background:#f02849">❤️</div>
+            <div class="r-icon" style="background:#f7b928;margin-left:-4px">👍</div>
+            <div class="r-icon" style="background:#f7b928;margin-left:-4px">😂</div>
+            <span style="margin-left:4px">247</span>
+          </div>
+          <span>38 comments</span>
+        </div>
+        <div class="post-actions">
+          <button class="pa liked"><i class="ti ti-thumb-up"></i> Like</button>
+          <button class="pa"><i class="ti ti-message-circle"></i> Comment</button>
+          <button class="pa"><i class="ti ti-share"></i> Share</button>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="post-header">
+          <div class="av" style="width:32px;height:32px;background:#45bd62;color:#fff;font-size:12px">UK</div>
+          <div class="post-meta">
+            <div class="post-name">Usman Khan</div>
+            <div class="post-time"><i class="ti ti-lock" style="font-size:10px"></i> Kal</div>
+          </div>
+          <div class="post-more">···</div>
+        </div>
+        <div class="post-text">Naya project shuru kiya hai aaj se! Full stack development mein bohot kuch seekh raha hoon. 💻🚀</div>
+        <div class="post-stats">
+          <div class="reactions">
+            <div class="r-icon" style="background:#f7b928">👍</div>
+            <span style="margin-left:4px">89</span>
+          </div>
+          <span>12 comments</span>
+        </div>
+        <div class="post-actions">
+          <button class="pa"><i class="ti ti-thumb-up"></i> Like</button>
+          <button class="pa"><i class="ti ti-message-circle"></i> Comment</button>
+          <button class="pa"><i class="ti ti-share"></i> Share</button>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <button class="nav-btn active"><i class="ti ti-home"></i></button>
+        <button class="nav-btn"><i class="ti ti-users"></i></button>
+        <button class="nav-btn"><i class="ti ti-device-tv"></i></button>
+        <button class="nav-btn"><i class="ti ti-shopping-bag"></i></button>
+        <button class="nav-btn"><i class="ti ti-grid-dots"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2: PROFILE ══ -->
+<div>
+  <div class="screen-label">Profile</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="topbar" style="padding:8px 12px">
+        <i class="ti ti-arrow-left" style="color:#e4e6eb;font-size:18px;cursor:pointer"></i>
+        <span style="font-size:13px;font-weight:700;color:#e4e6eb">Ali Khan</span>
+        <i class="ti ti-dots" style="color:#e4e6eb;font-size:18px;cursor:pointer"></i>
+      </div>
+      <div style="position:relative">
+        <div class="cover" style="background:#1a3a5c">🌄</div>
+        <div class="profile-av">👨</div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">Ali Khan</div>
+        <div class="profile-bio">Software Engineer · Lahore, Pakistan 🇵🇰</div>
+        <div class="profile-stats">
+          <div class="pstat"><div class="pstat-n">842</div><div class="pstat-l">Friends</div></div>
+          <div class="pstat"><div class="pstat-n">1.2K</div><div class="pstat-l">Followers</div></div>
+          <div class="pstat"><div class="pstat-n">156</div><div class="pstat-l">Posts</div></div>
+        </div>
+        <div class="profile-btns">
+          <button class="pb pb-blue"><i class="ti ti-user-plus"></i> Add Friend</button>
+          <button class="pb pb-gray"><i class="ti ti-message-circle"></i> Message</button>
+          <button class="pb pb-gray" style="flex:0;padding:6px 10px"><i class="ti ti-chevron-down"></i></button>
+        </div>
+      </div>
+      <div style="border-top:0.5px solid #3a3b3c;padding:8px 10px">
+        <div style="font-size:11px;font-weight:700;color:#e4e6eb;margin-bottom:6px">About</div>
+        <div class="about-row"><i class="ti ti-briefcase" style="font-size:12px"></i> Works at Tech Solutions Pvt Ltd</div>
+        <div class="about-row"><i class="ti ti-school" style="font-size:12px"></i> FAST NUCES Lahore</div>
+        <div class="about-row"><i class="ti ti-map-pin" style="font-size:12px"></i> Lahore, Punjab, Pakistan</div>
+        <div class="about-row"><i class="ti ti-heart" style="font-size:12px"></i> Single</div>
+      </div>
+      <div style="border-top:0.5px solid #3a3b3c;padding:8px 10px">
+        <div style="font-size:11px;font-weight:700;color:#e4e6eb;margin-bottom:6px">Photos</div>
+        <div class="photos-grid">
+          <div class="photo-cell">🏙️</div>
+          <div class="photo-cell">🌄</div>
+          <div class="photo-cell">🍕</div>
+          <div class="photo-cell">🚗</div>
+          <div class="photo-cell">🎉</div>
+          <div class="photo-cell" style="font-size:12px;color:#b0b3b8">+48</div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="nav-btn"><i class="ti ti-home"></i></button>
+        <button class="nav-btn"><i class="ti ti-users"></i></button>
+        <button class="nav-btn"><i class="ti ti-device-tv"></i></button>
+        <button class="nav-btn"><i class="ti ti-shopping-bag"></i></button>
+        <button class="nav-btn active"><i class="ti ti-user"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3: MESSAGES ══ -->
+<div>
+  <div class="screen-label">Messages</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="topbar">
+        <span class="logo" style="font-size:14px">Chats</span>
+        <div class="topbar-icons">
+          <div class="icon-btn"><i class="ti ti-video"></i></div>
+          <div class="icon-btn"><i class="ti ti-edit"></i></div>
+        </div>
+      </div>
+      <div class="search-bar">
+        <div class="search-box">
+          <i class="ti ti-search" style="font-size:13px;color:#b0b3b8"></i>
+          <span style="color:#b0b3b8;font-size:11px">Dhundein...</span>
+        </div>
+      </div>
+      <div style="padding:6px 10px 4px;font-size:11px;font-weight:700;color:#e4e6eb">Active Now</div>
+      <div class="active-row">
+        <div class="active-user">
+          <div style="position:relative;display:inline-block">
+            <div class="av" style="width:38px;height:38px;background:#e4007c;color:#fff;font-size:14px">SA</div>
+            <div class="online-dot"></div>
+          </div>
+          <div style="font-size:9px;color:#b0b3b8;margin-top:3px">Sara</div>
+        </div>
+        <div class="active-user">
+          <div style="position:relative;display:inline-block">
+            <div class="av" style="width:38px;height:38px;background:#45bd62;color:#fff;font-size:14px">UK</div>
+            <div class="online-dot"></div>
+          </div>
+          <div style="font-size:9px;color:#b0b3b8;margin-top:3px">Usman</div>
+        </div>
+        <div class="active-user">
+          <div style="position:relative;display:inline-block">
+            <div class="av" style="width:38px;height:38px;background:#f7b928;color:#633806;font-size:14px">FH</div>
+            <div class="online-dot"></div>
+          </div>
+          <div style="font-size:9px;color:#b0b3b8;margin-top:3px">Fatima</div>
+        </div>
+        <div class="active-user">
+          <div style="position:relative;display:inline-block">
+            <div class="av" style="width:38px;height:38px;background:#534AB7;color:#CECBF6;font-size:14px">ZA</div>
+          </div>
+          <div style="font-size:9px;color:#b0b3b8;margin-top:3px">Zara</div>
+        </div>
+        <div class="active-user">
+          <div style="position:relative;display:inline-block">
+            <div class="av" style="width:38px;height:38px;background:#1877f2;color:#fff;font-size:14px">AH</div>
+            <div class="online-dot"></div>
+          </div>
+          <div style="font-size:9px;color:#b0b3b8;margin-top:3px">Ahmed</div>
+        </div>
+      </div>
+      <div style="border-top:0.5px solid #3a3b3c"></div>
+      <div class="msg-list">
+        <div class="msg-item">
+          <div class="msg-av-wrap">
+            <div class="av" style="width:42px;height:42px;background:#e4007c;color:#fff;font-size:15px">SA</div>
+            <div class="online-dot"></div>
+          </div>
+          <div class="msg-content">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="msg-name">Sara Ahmed</div>
+              <div class="msg-time">2m</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+              <div class="msg-preview">Aap kab aa rahe hain party mein?</div>
+              <div class="msg-unread">2</div>
+            </div>
+          </div>
+        </div>
+        <div class="msg-item">
+          <div class="msg-av-wrap">
+            <div class="av" style="width:42px;height:42px;background:#45bd62;color:#fff;font-size:15px">UK</div>
+            <div class="online-dot"></div>
+          </div>
+          <div class="msg-content">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="msg-name">Usman Khan</div>
+              <div class="msg-time">15m</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+              <div class="msg-preview">Bhai code review kar do please</div>
+              <div class="msg-unread">1</div>
+            </div>
+          </div>
+        </div>
+        <div class="msg-item" style="opacity:0.7">
+          <div class="msg-av-wrap">
+            <div class="av" style="width:42px;height:42px;background:#f7b928;color:#633806;font-size:15px">FH</div>
+          </div>
+          <div class="msg-content">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="msg-name">Fatima Hussain</div>
+              <div class="msg-time">1h</div>
+            </div>
+            <div class="msg-preview">Theek hai, milte hain kal!</div>
+          </div>
+        </div>
+        <div class="msg-item" style="opacity:0.7">
+          <div class="msg-av-wrap">
+            <div class="av" style="width:42px;height:42px;background:#534AB7;color:#CECBF6;font-size:15px">ZA</div>
+          </div>
+          <div class="msg-content">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="msg-name">Zara Ashraf</div>
+              <div class="msg-time">3h</div>
+            </div>
+            <div class="msg-preview">Shukriya bhai! Bohot helpful tha</div>
+          </div>
+        </div>
+        <div class="msg-item" style="opacity:0.7">
+          <div class="msg-av-wrap">
+            <div class="av" style="width:42px;height:42px;background:#1877f2;color:#fff;font-size:15px">AH</div>
+          </div>
+          <div class="msg-content">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="msg-name">Ahmed Hassan</div>
+              <div class="msg-time">Kal</div>
+            </div>
+            <div class="msg-preview">Birthday mubarak ho bhai! 🎂</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="nav-btn"><i class="ti ti-home"></i></button>
+        <button class="nav-btn"><i class="ti ti-users"></i></button>
+        <button class="nav-btn active"><i class="ti ti-message-circle"></i><div class="nav-dot"></div></button>
+        <button class="nav-btn"><i class="ti ti-shopping-bag"></i></button>
+        <button class="nav-btn"><i class="ti ti-user"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 4: NOTIFICATIONS ══ -->
+<div>
+  <div class="screen-label">Notifications</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="topbar">
+        <span class="logo" style="font-size:14px">Notifications</span>
+        <div class="icon-btn"><i class="ti ti-settings"></i></div>
+      </div>
+      <div style="padding:6px 0">
+        <div class="section-label">Naya</div>
+        <div class="notif-item">
+          <div class="notif-av-wrap">
+            <div class="av" style="width:44px;height:44px;background:#e4007c;color:#fff;font-size:16px">SA</div>
+            <div class="notif-icon" style="background:#f02849;color:#fff">❤️</div>
+          </div>
+          <div class="notif-text">
+            <b>Sara Ahmed</b> aur 47 logon ne aapki post ko like kiya.
+            <div class="notif-time-new">2 minute pehle</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-av-wrap">
+            <div class="av" style="width:44px;height:44px;background:#45bd62;color:#fff;font-size:16px">UK</div>
+            <div class="notif-icon" style="background:#1877f2;color:#fff"><i class="ti ti-user-plus" style="font-size:10px"></i></div>
+          </div>
+          <div class="notif-text">
+            <b>Usman Khan</b> ne aapko friend request bheja hai.
+            <div class="friend-actions">
+              <button class="btn-accept">Qabool</button>
+              <button class="btn-decline">Radd</button>
+            </div>
+            <div class="notif-time-new">20 minute pehle</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-av-wrap">
+            <div class="av" style="width:44px;height:44px;background:#f7b928;color:#633806;font-size:16px">FH</div>
+            <div class="notif-icon" style="background:#f7b928;color:#633806;font-size:12px">💬</div>
+          </div>
+          <div class="notif-text">
+            <b>Fatima Hussain</b> ne aapki photo par comment kiya: "Wah kya shot hai!"
+            <div class="notif-time-new">1 ghanta pehle</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+        <div class="section-label" style="margin-top:4px">Pehle</div>
+        <div class="notif-item" style="opacity:0.8">
+          <div class="notif-av-wrap">
+            <div class="av" style="width:44px;height:44px;background:#534AB7;color:#CECBF6;font-size:16px">ZA</div>
+            <div class="notif-icon" style="background:#45bd62;color:#fff"><i class="ti ti-share" style="font-size:10px"></i></div>
+          </div>
+          <div class="notif-text">
+            <b>Zara Ashraf</b> ne aapki post share ki.
+            <div class="notif-time-old">Kal</div>
+          </div>
+        </div>
+        <div class="notif-item" style="opacity:0.8">
+          <div class="notif-av-wrap">
+            <div class="av" style="width:44px;height:44px;background:#1877f2;color:#fff;font-size:16px">AH</div>
+            <div class="notif-icon" style="background:#f02849;color:#fff;font-size:12px">🎂</div>
+          </div>
+          <div class="notif-text">
+            <b>Ahmed Hassan</b> ka aaj birthday hai! Unhe wish karein.
+            <div class="notif-time-old">Kal</div>
+          </div>
+        </div>
+        <div class="notif-item" style="opacity:0.8">
+          <div class="notif-av-wrap">
+            <div class="av" style="width:44px;height:44px;background:#e4007c;color:#fff;font-size:16px">SA</div>
+            <div class="notif-icon" style="background:#f7b928;color:#633806;font-size:12px">😂</div>
+          </div>
+          <div class="notif-text">
+            <b>Sara Ahmed</b> ne aapki video par react kiya.
+            <div class="notif-time-old">2 din pehle</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <button class="nav-btn"><i class="ti ti-home"></i></button>
+        <button class="nav-btn"><i class="ti ti-users"></i></button>
+        <button class="nav-btn"><i class="ti ti-message-circle"></i></button>
+        <button class="nav-btn active"><i class="ti ti-bell"></i><div class="nav-dot"></div></button>
+        <button class="nav-btn"><i class="ti ti-user"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
